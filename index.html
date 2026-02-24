@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Rahul Shah — Data Science Portfolio. Projects in Machine Learning, NLP, Deep Learning, and more. Student at Thakur College, Mumbai.">
+    <title>Rahul Shah | Data Science Portfolio</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Lucide Icons (CDN) -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
+
+    <!-- Particle Canvas -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Dragon SVG Overlay -->
+    <svg id="dragonSvg" class="dragon-overlay hidden">
+        <defs>
+            <g id="Cabeza" transform="matrix(1, 0, 0, 1, 0, 0)">
+                <path style="fill: #00f0ff; fill-opacity: 0.9"
+                    d="M-28.9,-1.1L-28.55 -1.95Q-28.1 -3.1 -27.25 -2.95L-26.7 -2.95Q-27.7 -1.65 -28.9 -1.1M-18.35,-1.8Q-15.1 -10.3 -9.6 -6.05Q-15.1 -6.2 -18.35 -1.8M-18.35,1.1Q-15.1 5.45 -9.6 5.35Q-15.1 9.55 -18.35 1.1M-26.7,2.2L-27.25 2.25Q-28.1 2.4 -28.55 1.2L-28.9 0.35Q-27.7 0.9 -26.7 2.2" />
+                <path style="fill: #0a0a0f; fill-opacity: 1"
+                    d="M-21.05,-8.25Q-13.6 -15.95 -1.3 -12.1Q-7.85 -8.5 -5.85 -4.35Q-2.3 -4.85 10.5 0.15Q0 4.35 -5.85 3.65Q-7.85 7.75 -1.25 12.45Q-13.6 15.2 -21.05 7.5Q-29.55 4.05 -30.2 -0.35Q-29.55 -4.8 -21.05 -8.25M-26.7,-2.95L-27.25 -2.95Q-28.1 -3.1 -28.55 -1.95L-28.9 -1.1Q-27.7 -1.65 -26.7 -2.95M-9.6,-6.05Q-15.1 -10.3 -18.35 -1.8Q-15.1 -6.2 -9.6 -6.05M-9.6,5.35Q-15.1 5.45 -18.35 1.1Q-15.1 9.55 -9.6 5.35M-28.9,0.35L-28.55 1.2Q-28.1 2.4 -27.25 2.25L-26.7 2.2Q-27.7 0.9 -28.9 0.35" />
+            </g>
+            <g id="Aletas" transform="matrix(1, 0, 0, 1, 0, 0)">
+                <linearGradient id="LinearGradID_1" gradientUnits="userSpaceOnUse"
+                    gradientTransform="matrix(0.0935974, 0, 0, 0.188782, -20.55, 0)" spreadMethod="pad" x1="-819.2"
+                    y1="0" x2="819.2" y2="0">
+                    <stop offset="0" style="stop-color: #00f0ff; stop-opacity: 0.8" />
+                    <stop offset="1" style="stop-color: #7c3aed; stop-opacity: 0.6" />
+                </linearGradient>
+                <path style="fill: url(#LinearGradID_1)"
+                    d="M29.75,-36.85Q-17.75 -61.45 -42.05 -40.95L-45.35 -38.35L-53.7 -41.15L-51.15 -44.85Q-34.85 -68.4 21 -57.8Q-32.2 -72.1 -50.25 -50Q-53.85 -45.65 -56.05 -41.95L-64.7 -43.35L-60.6 -50.3Q-45.9 -75.55 5.1 -79.35Q-2.2 -79.8 -9.45 -79.15Q-16.2 -78.55 -22.85 -77.15Q-29.85 -75.65 -36.5 -73Q-43.05 -70.4 -48.8 -66.85Q-54.55 -63.35 -56.8 -60.3L-60.5 -55.4Q-62.95 -52.1 -67 -43.55L-70.55 -43.55L-76.35 -42.95Q-74.6 -49.1 -71.85 -54.85Q-68.9 -61.25 -64.8 -67.1Q-60.8 -73 -55.45 -77.55Q-49.9 -82.35 -43.65 -85.85L-30.6 -92.7Q-24.05 -95.95 -17 -98.25Q-63.75 -86.35 -73.65 -57.1Q-75.75 -50.75 -77.45 -42.75Q-82.9 -41.75 -88 -39.65Q-87.65 -46.65 -86.3 -53.05Q-79.8 -89.8 -36.65 -117.2Q-80.65 -94.5 -87.55 -59.55Q-88.65 -54.15 -88.95 -39.4L-89.8 -38.85L-92.7 -37.6Q-93.75 -44.35 -94.1 -51.15Q-94.4 -58.2 -93.25 -65.1Q-92.15 -72.5 -90.05 -79.65Q-88.05 -86.55 -85 -93Q-82.1 -99.3 -78.45 -105.15Q-74.6 -111.35 -70.25 -117.25Q-65.95 -123.1 -61.1 -128.55Q-70.3 -119.35 -77.9 -108.7Q-86 -97.3 -90.8 -84.05Q-95.8 -70.5 -96 -56.15Q-96.1 -46 -94.05 -36.05L-93.25 -31.55Q-93.5 -35.65 -92.35 -36Q-79.85 -42 -66.6 -40.45Q-52.45 -38.85 -39.2 -33.25Q-28.3 -29.9 -21.25 -24.15Q-17.8 -23.3 -8.6 -15.6Q-12.1 -20.75 -16.75 -24.5Q-24.55 -30.7 -34.25 -34.05L-42.55 -37Q-38.9 -41.25 -31.5 -43.25Q-24.05 -45.3 -16.2 -46.3Q-8.35 -47.35 -1 -46Q5.95 -44.75 12.75 -42.85Q19.85 -40.9 29.75 -36.85M-92.45,-27.35L-94.95 -36.25Q-109.7 -105 -27.95 -154.65Q-98.65 -103.8 -91.75 -39.4L-89.95 -40.2Q-92.2 -105.25 -5.6 -130.9Q-78.8 -99.95 -87.45 -40.9Q-83.15 -42.95 -78.45 -43.95Q-70 -101.3 17.65 -103.8Q-56.9 -93.4 -74.5 -44.55L-67.4 -45.45Q-49.1 -94.95 39.25 -75.65Q-36.75 -84.35 -62.25 -44.25L-57.3 -43.6Q-31.65 -86.5 56.15 -46.05Q-20.3 -73.35 -51.35 -41.7L-45.95 -39.75Q-17.85 -71.35 51.85 -24.8Q-8.7 -56.4 -39.75 -37.05Q-28.15 -34.05 -14.25 -24.45Q-8.6 -19.85 -5.8 -16.95Q5.95 -2.4 20 0Q5.95 2.4 -5.8 16.95Q-8.6 19.85 -14.25 24.45Q-28.15 34.05 -39.75 37.05Q-8.7 56.4 51.85 24.8Q-17.85 71.35 -45.95 39.75L-51.35 41.7Q-20.3 73.35 56.15 46.1Q-31.65 86.5 -57.3 43.65L-62.25 44.3Q-36.75 84.35 39.25 75.7Q-49.1 94.95 -67.4 45.5L-74.5 44.6Q-56.9 93.4 17.65 103.85Q-70 101.3 -78.45 43.95Q-83.15 42.95 -87.45 40.9Q-78.8 99.95 -5.6 130.9Q-92.2 105.25 -89.95 40.25L-91.75 39.4Q-98.65 103.8 -27.95 154.65Q-109.7 105 -94.95 36.3L-92.45 27.35Q-93.05 33.9 -92.05 34.75Q-91.1 35.55 -88.95 36.7L-87.95 37Q-83.7 38.25 -79.05 38.8L-77.25 38.95Q-72.55 39.3 -67.5 38.85L-65.45 38.65Q-44.4 36.05 -17.8 19.6Q-9.9 12.8 -15.15 4.4Q-18.15 3.15 -19 0Q-18.15 -3.15 -15.15 -4.4Q-9.9 -12.8 -17.8 -19.6L-17.8 -19.55Q-44.4 -36.05 -65.45 -38.6L-67.5 -38.8Q-72.55 -39.3 -77.25 -38.95L-79.05 -38.75Q-83.7 -38.25 -87.95 -36.95L-88.95 -36.65Q-91.1 -35.55 -92.05 -34.7Q-93.05 -33.9 -92.45 -27.35M-8.6,15.6Q-17.8 23.3 -21.25 24.2Q-28.3 29.9 -39.2 33.3Q-52.45 38.85 -66.6 40.5Q-79.85 42 -92.35 36Q-93.5 35.65 -93.25 31.55L-94.05 36.1Q-96.1 46.05 -96 56.15Q-95.8 70.5 -90.8 84.1Q-86 97.3 -77.9 108.75Q-70.3 119.35 -61.1 128.6Q-65.95 123.1 -70.25 117.25Q-74.6 111.35 -78.45 105.15Q-82.1 99.3 -85 93Q-88.05 86.55 -90.05 79.7Q-92.15 72.5 -93.25 65.1Q-94.4 58.2 -94.1 51.2Q-93.75 44.35 -92.7 37.6L-89.8 38.9L-88.95 39.45Q-88.65 54.15 -87.55 59.55Q-80.65 94.5 -36.65 117.25Q-79.8 89.8 -86.3 53.1Q-87.65 46.65 -88 39.65Q-82.9 41.75 -77.45 42.75Q-75.75 50.75 -73.65 57.15Q-63.75 86.35 -17 98.3Q-24.05 95.95 -30.6 92.75L-43.65 85.9Q-49.9 82.35 -55.45 77.6Q-60.8 73 -64.8 67.15Q-68.9 61.25 -71.85 54.85Q-74.6 49.1 -76.35 42.95L-70.55 43.6L-67 43.6Q-62.95 52.1 -60.5 55.4L-56.8 60.35Q-54.55 63.35 -48.8 66.9Q-43.05 70.4 -36.5 73Q-29.85 75.65 -22.85 77.15Q-16.2 78.55 -9.45 79.15Q-2.2 79.8 5.1 79.35Q-45.9 75.55 -60.6 50.3L-64.7 43.4L-56.05 41.95Q-53.85 45.65 -50.25 50Q-32.2 72.1 21 57.85Q-34.85 68.4 -51.15 44.85L-53.7 41.2L-45.35 38.35L-42.05 40.95Q-17.75 61.45 29.75 36.85Q19.85 40.9 12.75 42.9Q5.95 44.75 -1 46Q-8.35 47.35 -16.2 46.35Q-24.05 45.3 -31.5 43.3Q-38.9 41.25 -42.55 37.05L-34.25 34.05Q-24.55 30.7 -16.75 24.5Q-12.1 20.75 -8.6 15.6" />
+            </g>
+            <g id="Espina" transform="matrix(1, 0, 0, 1, 0, 0)">
+                <linearGradient id="LinearGradID_2" gradientUnits="userSpaceOnUse"
+                    gradientTransform="matrix(0.0229492, 0, 0, -0.0152893, 0, 0.05)" spreadMethod="pad" x1="-819.2"
+                    y1="0" x2="819.2" y2="0">
+                    <stop offset="0" style="stop-color: #00f0ff; stop-opacity: 0.9" />
+                    <stop offset="1" style="stop-color: #7c3aed; stop-opacity: 0.7" />
+                </linearGradient>
+                <path style="fill: url(#LinearGradID_2)"
+                    d="M-18.8,0Q-17.85 -5.7 -12.3 -9.6Q-11.2 -5.35 -6.5 -8.25L-6.45 -8.2L-6.2 -8.3Q1.25 -16.25 6.65 -12.4Q0.05 -12.55 0 -5.95Q2.7 -2.4 7.75 -4.1Q18 -1.45 18.8 0L-18.8 0" />
+                <linearGradient id="LinearGradID_3" gradientUnits="userSpaceOnUse"
+                    gradientTransform="matrix(0.0229492, 0, 0, 0.0152893, 0, -0.05)" spreadMethod="pad" x1="-819.2"
+                    y1="0" x2="819.2" y2="0">
+                    <stop offset="0" style="stop-color: #00f0ff; stop-opacity: 0.9" />
+                    <stop offset="1" style="stop-color: #7c3aed; stop-opacity: 0.7" />
+                </linearGradient>
+                <path style="fill: url(#LinearGradID_3)"
+                    d="M18.8,0Q18 1.45 7.75 4.1Q2.7 2.4 0 5.95Q0.05 12.55 6.65 12.4Q1.25 16.25 -6.2 8.35Q-6.35 8.25 -6.45 8.25L-6.5 8.25Q-11.2 5.35 -12.3 9.6Q-17.85 5.7 -18.8 0L18.8 0" />
+            </g>
+        </defs>
+        <g id="dragonScreen"></g>
+    </svg>
+
+    <!-- Dragon Toggle Button -->
+    <button class="dragon-toggle" id="dragonToggle" aria-label="Toggle Dragon">
+        <span class="dragon-toggle-icon">🐉</span>
+        <span class="dragon-toggle-label">Dragon</span>
+    </button>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <a href="#" class="nav-logo">
+            <span class="logo-bracket">&lt;</span>RS<span class="logo-bracket">/&gt;</span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home" class="nav-link active">Home</a></li>
+            <li><a href="#about" class="nav-link">About</a></li>
+            <li><a href="#skills" class="nav-link">Skills</a></li>
+            <li><a href="#projects" class="nav-link">Projects</a></li>
+            <li><a href="games.html" class="nav-link">Games</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <!-- ===================== HERO SECTION ===================== -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <p class="hero-greeting reveal-up">Hello, I'm</p>
+            <h1 class="hero-name reveal-up">
+                <span class="name-letter" data-letter="R">R</span><span class="name-letter"
+                    data-letter="A">A</span><span class="name-letter" data-letter="H">H</span><span class="name-letter"
+                    data-letter="U">U</span><span class="name-letter" data-letter="L">L</span>
+            </h1>
+            <div class="hero-tagline reveal-up">
+                <span class="tagline-static">I'm a </span>
+                <span class="tagline-typed" id="typedText"></span>
+                <span class="typed-cursor">|</span>
+            </div>
+            <p class="hero-subtitle reveal-up">
+                Turning raw data into powerful insights.<br>
+                Data Science student at <strong>Thakur College, Mumbai</strong>.
+            </p>
+            <div class="hero-cta reveal-up">
+                <a href="#projects" class="btn btn-primary magnetic">
+                    <i data-lucide="folder-open"></i> View Projects
+                </a>
+                <a href="#contact" class="btn btn-outline magnetic">
+                    <i data-lucide="send"></i> Contact Me
+                </a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="scroll-mouse">
+                <div class="scroll-wheel"></div>
+            </div>
+            <p>Scroll Down</p>
+        </div>
+    </section>
+
+    <!-- ===================== ABOUT SECTION ===================== -->
+    <section class="section about" id="about">
+        <div class="container">
+            <h2 class="section-title reveal-up">
+                <span class="title-accent">//</span> About Me
+            </h2>
+            <div class="about-grid">
+                <div class="about-image reveal-left">
+                    <div class="image-frame">
+                        <img src="Rahul.jpeg" alt="Rahul Shah" class="about-photo">
+                        <div class="image-border"></div>
+                    </div>
+                </div>
+                <div class="about-text reveal-right">
+                    <div class="glass-card">
+                        <p>Hi! I'm <strong>Rahul Shah</strong>, a 21-year-old Data Science enthusiast currently pursuing
+                            my degree at <strong>Thakur College, Mumbai</strong>. I'm passionate about extracting
+                            meaningful insights from data and building machine learning models that solve real-world
+                            problems.</p>
+                        <p>My journey in data science started with curiosity about how companies like Netflix and
+                            Spotify use data to personalize experiences. Since then, I've dived into Python, Machine
+                            Learning, NLP, and Data Visualization.</p>
+                        <p>When I'm not crunching numbers, you'll find me exploring new tech, playing games, or working
+                            on side projects. I believe in learning by doing — and that's exactly what my portfolio
+                            reflects.</p>
+                    </div>
+                    <div class="about-stats">
+                        <div class="stat-card glass-card">
+                            <span class="stat-number" data-target="10">0</span>
+                            <span class="stat-label">Projects</span>
+                        </div>
+                        <div class="stat-card glass-card">
+                            <span class="stat-number" data-target="8">0</span>
+                            <span class="stat-label">Skills</span>
+                        </div>
+                        <div class="stat-card glass-card">
+                            <span class="stat-number" data-target="21">0</span>
+                            <span class="stat-label">Age</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== SKILLS SECTION ===================== -->
+    <section class="section skills" id="skills">
+        <div class="container">
+            <h2 class="section-title reveal-up">
+                <span class="title-accent">//</span> My Skills
+            </h2>
+            <div class="skills-categories">
+                <!-- Languages -->
+                <div class="skill-category reveal-up">
+                    <h3 class="category-title"><i data-lucide="code-2"></i> Languages</h3>
+                    <div class="skill-items">
+                        <div class="skill-item">
+                            <div class="skill-ring" data-percent="85">
+                                <svg viewBox="0 0 100 100">
+                                    <circle cx="50" cy="50" r="42" class="ring-bg" />
+                                    <circle cx="50" cy="50" r="42" class="ring-fill" />
+                                </svg>
+                                <span class="skill-percent">85%</span>
+                            </div>
+                            <span class="skill-name">Python</span>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-ring" data-percent="70">
+                                <svg viewBox="0 0 100 100">
+                                    <circle cx="50" cy="50" r="42" class="ring-bg" />
+                                    <circle cx="50" cy="50" r="42" class="ring-fill" />
+                                </svg>
+                                <span class="skill-percent">70%</span>
+                            </div>
+                            <span class="skill-name">SQL</span>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-ring" data-percent="60">
+                                <svg viewBox="0 0 100 100">
+                                    <circle cx="50" cy="50" r="42" class="ring-bg" />
+                                    <circle cx="50" cy="50" r="42" class="ring-fill" />
+                                </svg>
+                                <span class="skill-percent">60%</span>
+                            </div>
+                            <span class="skill-name">HTML/CSS</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Libraries -->
+                <div class="skill-category reveal-up">
+                    <h3 class="category-title"><i data-lucide="library"></i> Libraries & Frameworks</h3>
+                    <div class="skill-items">
+                        <div class="skill-item">
+                            <div class="skill-ring" data-percent="80">
+                                <svg viewBox="0 0 100 100">
+                                    <circle cx="50" cy="50" r="42" class="ring-bg" />
+                                    <circle cx="50" cy="50" r="42" class="ring-fill" />
+                                </svg>
+                                <span class="skill-percent">80%</span>
+                            </div>
+                            <span class="skill-name">Pandas</span>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-ring" data-percent="75">
+                                <svg viewBox="0 0 100 100">
+                                    <circle cx="50" cy="50" r="42" class="ring-bg" />
+                                    <circle cx="50" cy="50" r="42" class="ring-fill" />
+                                </svg>
+                                <span class="skill-percent">75%</span>
+                            </div>
+                            <span class="skill-name">NumPy</span>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-ring" data-percent="70">
+                                <svg viewBox="0 0 100 100">
+                                    <circle cx="50" cy="50" r="42" class="ring-bg" />
+                                    <circle cx="50" cy="50" r="42" class="ring-fill" />
+                                </svg>
+                                <span class="skill-percent">70%</span>
+                            </div>
+                            <span class="skill-name">Scikit-learn</span>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-ring" data-percent="65">
+                                <svg viewBox="0 0 100 100">
+                                    <circle cx="50" cy="50" r="42" class="ring-bg" />
+                                    <circle cx="50" cy="50" r="42" class="ring-fill" />
+                                </svg>
+                                <span class="skill-percent">65%</span>
+                            </div>
+                            <span class="skill-name">TensorFlow</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Visualization -->
+                <div class="skill-category reveal-up">
+                    <h3 class="category-title"><i data-lucide="bar-chart-3"></i> Visualization</h3>
+                    <div class="skill-items">
+                        <div class="skill-item">
+                            <div class="skill-ring" data-percent="80">
+                                <svg viewBox="0 0 100 100">
+                                    <circle cx="50" cy="50" r="42" class="ring-bg" />
+                                    <circle cx="50" cy="50" r="42" class="ring-fill" />
+                                </svg>
+                                <span class="skill-percent">80%</span>
+                            </div>
+                            <span class="skill-name">Matplotlib</span>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-ring" data-percent="75">
+                                <svg viewBox="0 0 100 100">
+                                    <circle cx="50" cy="50" r="42" class="ring-bg" />
+                                    <circle cx="50" cy="50" r="42" class="ring-fill" />
+                                </svg>
+                                <span class="skill-percent">75%</span>
+                            </div>
+                            <span class="skill-name">Seaborn</span>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-ring" data-percent="60">
+                                <svg viewBox="0 0 100 100">
+                                    <circle cx="50" cy="50" r="42" class="ring-bg" />
+                                    <circle cx="50" cy="50" r="42" class="ring-fill" />
+                                </svg>
+                                <span class="skill-percent">60%</span>
+                            </div>
+                            <span class="skill-name">Power BI</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Tools -->
+                <div class="skill-category reveal-up">
+                    <h3 class="category-title"><i data-lucide="wrench"></i> Tools</h3>
+                    <div class="skill-items">
+                        <div class="skill-item">
+                            <div class="skill-ring" data-percent="75">
+                                <svg viewBox="0 0 100 100">
+                                    <circle cx="50" cy="50" r="42" class="ring-bg" />
+                                    <circle cx="50" cy="50" r="42" class="ring-fill" />
+                                </svg>
+                                <span class="skill-percent">75%</span>
+                            </div>
+                            <span class="skill-name">Git/GitHub</span>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-ring" data-percent="80">
+                                <svg viewBox="0 0 100 100">
+                                    <circle cx="50" cy="50" r="42" class="ring-bg" />
+                                    <circle cx="50" cy="50" r="42" class="ring-fill" />
+                                </svg>
+                                <span class="skill-percent">80%</span>
+                            </div>
+                            <span class="skill-name">Jupyter</span>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-ring" data-percent="70">
+                                <svg viewBox="0 0 100 100">
+                                    <circle cx="50" cy="50" r="42" class="ring-bg" />
+                                    <circle cx="50" cy="50" r="42" class="ring-fill" />
+                                </svg>
+                                <span class="skill-percent">70%</span>
+                            </div>
+                            <span class="skill-name">VS Code</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== PROJECTS SECTION ===================== -->
+    <section class="section projects" id="projects">
+        <div class="container">
+            <h2 class="section-title reveal-up">
+                <span class="title-accent">//</span> My Projects
+            </h2>
+            <p class="section-subtitle reveal-up">10 Data Science projects covering ML, NLP, Deep Learning,
+                Visualization & more.</p>
+
+            <!-- Filter Buttons -->
+            <div class="project-filters reveal-up">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="ml">Machine Learning</button>
+                <button class="filter-btn" data-filter="nlp">NLP</button>
+                <button class="filter-btn" data-filter="viz">Visualization</button>
+                <button class="filter-btn" data-filter="dl">Deep Learning</button>
+                <button class="filter-btn" data-filter="sql">SQL & BI</button>
+            </div>
+
+            <div class="projects-grid">
+                <!-- Project 1 -->
+                <div class="project-card tilt-card reveal-up" data-category="ml">
+                    <div class="card-glow"></div>
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="project-icon"><i data-lucide="ship"></i></div>
+                            <span class="project-tag">ML — Classification</span>
+                            <h3>Titanic Survival Prediction</h3>
+                            <p>Built a classification model to predict passenger survival on the Titanic using Logistic
+                                Regression and Random Forest.</p>
+                            <div class="project-tools">
+                                <span>Python</span><span>Pandas</span><span>Scikit-learn</span><span>Seaborn</span>
+                            </div>
+                        </div>
+                        <div class="card-back">
+                            <h4>What I Learned</h4>
+                            <ul>
+                                <li>Data cleaning & handling missing values</li>
+                                <li>Feature engineering (Age, Cabin groups)</li>
+                                <li>Model evaluation (Accuracy, Confusion Matrix)</li>
+                                <li>Hyperparameter tuning with GridSearchCV</li>
+                            </ul>
+                            <a href="#" class="btn btn-sm">
+                                <i data-lucide="github"></i> View on GitHub
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card tilt-card reveal-up" data-category="viz">
+                    <div class="card-glow"></div>
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="project-icon"><i data-lucide="tv"></i></div>
+                            <span class="project-tag">EDA & Visualization</span>
+                            <h3>Netflix Data Analysis</h3>
+                            <p>Explored Netflix's content library to uncover trends in genres, release years, and
+                                country-wise distribution.</p>
+                            <div class="project-tools">
+                                <span>Python</span><span>Pandas</span><span>Matplotlib</span><span>Seaborn</span>
+                            </div>
+                        </div>
+                        <div class="card-back">
+                            <h4>What I Learned</h4>
+                            <ul>
+                                <li>Exploratory Data Analysis (EDA)</li>
+                                <li>Creating compelling visualizations</li>
+                                <li>Data storytelling techniques</li>
+                                <li>Working with datetime features</li>
+                            </ul>
+                            <a href="#" class="btn btn-sm">
+                                <i data-lucide="github"></i> View on GitHub
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card tilt-card reveal-up" data-category="ml">
+                    <div class="card-glow"></div>
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="project-icon"><i data-lucide="trending-up"></i></div>
+                            <span class="project-tag">Time Series</span>
+                            <h3>Stock Price Forecasting</h3>
+                            <p>Forecasted stock prices using ARIMA and LSTM models on historical market data from Yahoo
+                                Finance.</p>
+                            <div class="project-tools">
+                                <span>Python</span><span>Pandas</span><span>Statsmodels</span><span>TensorFlow</span>
+                            </div>
+                        </div>
+                        <div class="card-back">
+                            <h4>What I Learned</h4>
+                            <ul>
+                                <li>Time series decomposition</li>
+                                <li>ARIMA model fitting</li>
+                                <li>LSTM for sequence prediction</li>
+                                <li>Walk-forward validation</li>
+                            </ul>
+                            <a href="#" class="btn btn-sm">
+                                <i data-lucide="github"></i> View on GitHub
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="project-card tilt-card reveal-up" data-category="ml">
+                    <div class="card-glow"></div>
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="project-icon"><i data-lucide="users"></i></div>
+                            <span class="project-tag">ML — Clustering</span>
+                            <h3>Customer Segmentation</h3>
+                            <p>Segmented mall customers into clusters based on spending habits using K-Means and the
+                                Elbow Method.</p>
+                            <div class="project-tools">
+                                <span>Python</span><span>Scikit-learn</span><span>Matplotlib</span><span>Seaborn</span>
+                            </div>
+                        </div>
+                        <div class="card-back">
+                            <h4>What I Learned</h4>
+                            <ul>
+                                <li>K-Means Clustering algorithm</li>
+                                <li>Elbow Method & Silhouette Score</li>
+                                <li>Feature scaling & normalization</li>
+                                <li>Business insights from clusters</li>
+                            </ul>
+                            <a href="#" class="btn btn-sm">
+                                <i data-lucide="github"></i> View on GitHub
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 5 -->
+                <div class="project-card tilt-card reveal-up" data-category="nlp">
+                    <div class="card-glow"></div>
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="project-icon"><i data-lucide="message-circle"></i></div>
+                            <span class="project-tag">NLP</span>
+                            <h3>Twitter Sentiment Analysis</h3>
+                            <p>Analyzed customer sentiment on tweets using NLTK and built a classifier to predict
+                                positive/negative sentiment.</p>
+                            <div class="project-tools">
+                                <span>Python</span><span>NLTK</span><span>Scikit-learn</span><span>WordCloud</span>
+                            </div>
+                        </div>
+                        <div class="card-back">
+                            <h4>What I Learned</h4>
+                            <ul>
+                                <li>Text preprocessing & tokenization</li>
+                                <li>TF-IDF vectorization</li>
+                                <li>Naive Bayes classifier for text</li>
+                                <li>WordCloud visualization</li>
+                            </ul>
+                            <a href="#" class="btn btn-sm">
+                                <i data-lucide="github"></i> View on GitHub
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 6 -->
+                <div class="project-card tilt-card reveal-up" data-category="ml">
+                    <div class="card-glow"></div>
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="project-icon"><i data-lucide="home"></i></div>
+                            <span class="project-tag">ML — Regression</span>
+                            <h3>House Price Prediction</h3>
+                            <p>Predicted house prices using Linear Regression and XGBoost on the Ames Housing dataset
+                                from Kaggle.</p>
+                            <div class="project-tools">
+                                <span>Python</span><span>Pandas</span><span>XGBoost</span><span>Scikit-learn</span>
+                            </div>
+                        </div>
+                        <div class="card-back">
+                            <h4>What I Learned</h4>
+                            <ul>
+                                <li>Linear & Polynomial Regression</li>
+                                <li>Feature selection techniques</li>
+                                <li>XGBoost for boosted trees</li>
+                                <li>RMSE, MAE evaluation metrics</li>
+                            </ul>
+                            <a href="#" class="btn btn-sm">
+                                <i data-lucide="github"></i> View on GitHub
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 7 -->
+                <div class="project-card tilt-card reveal-up" data-category="viz">
+                    <div class="card-glow"></div>
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="project-icon"><i data-lucide="activity"></i></div>
+                            <span class="project-tag">Dashboard</span>
+                            <h3>COVID-19 Dashboard</h3>
+                            <p>Built an interactive COVID-19 tracking dashboard with charts, maps, and filters using
+                                Plotly and Streamlit.</p>
+                            <div class="project-tools">
+                                <span>Python</span><span>Plotly</span><span>Streamlit</span><span>Pandas</span>
+                            </div>
+                        </div>
+                        <div class="card-back">
+                            <h4>What I Learned</h4>
+                            <ul>
+                                <li>Interactive dashboard development</li>
+                                <li>Plotly charts and maps</li>
+                                <li>Streamlit app deployment</li>
+                                <li>Real-time data integration</li>
+                            </ul>
+                            <a href="#" class="btn btn-sm">
+                                <i data-lucide="github"></i> View on GitHub
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 8 -->
+                <div class="project-card tilt-card reveal-up" data-category="nlp">
+                    <div class="card-glow"></div>
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="project-icon"><i data-lucide="mail"></i></div>
+                            <span class="project-tag">NLP + ML</span>
+                            <h3>Spam Email Classifier</h3>
+                            <p>Developed a spam vs. ham email classifier using NLP preprocessing and a Multinomial Naive
+                                Bayes model.</p>
+                            <div class="project-tools">
+                                <span>Python</span><span>NLTK</span><span>Scikit-learn</span><span>Pandas</span>
+                            </div>
+                        </div>
+                        <div class="card-back">
+                            <h4>What I Learned</h4>
+                            <ul>
+                                <li>Email text preprocessing pipeline</li>
+                                <li>Bag-of-Words & TF-IDF</li>
+                                <li>Precision, Recall, F1-Score</li>
+                                <li>Deploying ML model as web app</li>
+                            </ul>
+                            <a href="#" class="btn btn-sm">
+                                <i data-lucide="github"></i> View on GitHub
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 9 -->
+                <div class="project-card tilt-card reveal-up" data-category="dl">
+                    <div class="card-glow"></div>
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="project-icon"><i data-lucide="scan"></i></div>
+                            <span class="project-tag">Deep Learning</span>
+                            <h3>MNIST Digit Recognition</h3>
+                            <p>Built a CNN model using TensorFlow/Keras to classify handwritten digits with 98%+
+                                accuracy on MNIST dataset.</p>
+                            <div class="project-tools">
+                                <span>Python</span><span>TensorFlow</span><span>Keras</span><span>NumPy</span>
+                            </div>
+                        </div>
+                        <div class="card-back">
+                            <h4>What I Learned</h4>
+                            <ul>
+                                <li>CNN architecture (Conv2D, MaxPool)</li>
+                                <li>Image augmentation techniques</li>
+                                <li>Dropout for regularization</li>
+                                <li>Training curves analysis</li>
+                            </ul>
+                            <a href="#" class="btn btn-sm">
+                                <i data-lucide="github"></i> View on GitHub
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 10 -->
+                <div class="project-card tilt-card reveal-up" data-category="sql">
+                    <div class="card-glow"></div>
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="project-icon"><i data-lucide="database"></i></div>
+                            <span class="project-tag">SQL & BI</span>
+                            <h3>Sales Analytics with SQL</h3>
+                            <p>Analyzed 2 years of sales data using advanced SQL queries, CTEs, and window functions,
+                                then visualized insights.</p>
+                            <div class="project-tools">
+                                <span>SQL</span><span>PostgreSQL</span><span>Power BI</span><span>Excel</span>
+                            </div>
+                        </div>
+                        <div class="card-back">
+                            <h4>What I Learned</h4>
+                            <ul>
+                                <li>Complex SQL queries & joins</li>
+                                <li>CTEs and Window Functions</li>
+                                <li>Power BI report design</li>
+                                <li>Business KPI analysis</li>
+                            </ul>
+                            <a href="#" class="btn btn-sm">
+                                <i data-lucide="github"></i> View on GitHub
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== GAMES SECTION ===================== -->
+    <section class="section games-preview" id="games-section">
+        <div class="container">
+            <h2 class="section-title reveal-up">
+                <span class="title-accent">//</span> Game Arcade
+            </h2>
+            <p class="section-subtitle reveal-up">Need a break? Check out these fun mini-games I built!</p>
+            <div class="games-grid">
+                <div class="game-preview-card glass-card reveal-up">
+                    <div class="game-icon"><i data-lucide="joystick"></i></div>
+                    <h3>🐍 Snake Game</h3>
+                    <p>Classic snake — eat, grow, don't crash!</p>
+                </div>
+                <div class="game-preview-card glass-card reveal-up">
+                    <div class="game-icon"><i data-lucide="grid-3x3"></i></div>
+                    <h3>❌⭕ Tic Tac Toe</h3>
+                    <p>Challenge the AI — can you beat it?</p>
+                </div>
+                <div class="game-preview-card glass-card reveal-up">
+                    <div class="game-icon"><i data-lucide="layers"></i></div>
+                    <h3>🃏 Memory Match</h3>
+                    <p>Flip cards, find pairs, test your memory!</p>
+                </div>
+                <div class="game-preview-card glass-card reveal-up">
+                    <div class="game-icon"><i data-lucide="keyboard"></i></div>
+                    <h3>⌨️ Typing Speed</h3>
+                    <p>How fast can you type? Find out!</p>
+                </div>
+            </div>
+            <div class="text-center reveal-up" style="margin-top: 2rem;">
+                <a href="games.html" class="btn btn-primary magnetic">
+                    <i data-lucide="gamepad-2"></i> Play Now
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== CONTACT SECTION ===================== -->
+    <section class="section contact" id="contact">
+        <div class="container">
+            <h2 class="section-title reveal-up">
+                <span class="title-accent">//</span> Get In Touch
+            </h2>
+            <p class="section-subtitle reveal-up">Have an opportunity or want to collaborate? Let's connect!</p>
+            <div class="contact-grid">
+                <div class="contact-info reveal-left">
+                    <div class="contact-item glass-card">
+                        <i data-lucide="mail"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>rahulsaha.ds@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item glass-card">
+                        <i data-lucide="phone"></i>
+                        <div>
+                            <h4>Phone</h4>
+                            <p>+91 7378871233</p>
+                        </div>
+                    </div>
+                    <div class="contact-item glass-card">
+                        <i data-lucide="map-pin"></i>
+                        <div>
+                            <h4>Location</h4>
+                            <p>Mumbai, India</p>
+                        </div>
+                    </div>
+                    <div class="contact-item glass-card">
+                        <i data-lucide="graduation-cap"></i>
+                        <div>
+                            <h4>College</h4>
+                            <p>Thakur College, Mumbai</p>
+                        </div>
+                    </div>
+                    <div class="social-links">
+                        <a href="https://github.com/rahulshah" target="_blank" class="social-link magnetic"
+                            aria-label="GitHub">
+                            <i data-lucide="github"></i>
+                        </a>
+                        <a href="https://linkedin.com/in/rahulshah" target="_blank" class="social-link magnetic"
+                            aria-label="LinkedIn">
+                            <i data-lucide="linkedin"></i>
+                        </a>
+                        <a href="https://twitter.com/rahulshah" target="_blank" class="social-link magnetic"
+                            aria-label="Twitter">
+                            <i data-lucide="twitter"></i>
+                        </a>
+                        <a href="mailto:rahulsaha.ds@gmail.com" class="social-link magnetic" aria-label="Email">
+                            <i data-lucide="mail"></i>
+                        </a>
+                    </div>
+                </div>
+                <form class="contact-form glass-card reveal-right" id="contactForm">
+                    <div class="form-group">
+                        <input type="text" id="name" placeholder=" " required>
+                        <label for="name">Your Name</label>
+                        <span class="form-line"></span>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email" placeholder=" " required>
+                        <label for="email">Your Email</label>
+                        <span class="form-line"></span>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="message" rows="4" placeholder=" " required></textarea>
+                        <label for="message">Your Message</label>
+                        <span class="form-line"></span>
+                    </div>
+                    <button type="submit" class="btn btn-primary magnetic">
+                        <i data-lucide="send"></i> Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p class="footer-logo">
+                    <span class="logo-bracket">&lt;</span>Rahul Shah<span class="logo-bracket">/&gt;</span>
+                </p>
+                <p>Data Science Student @ Thakur College, Mumbai</p>
+                <p class="footer-copy">&copy; 2026 Rahul Shah. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/dragon.js"></script>
+</body>
+
+</html>

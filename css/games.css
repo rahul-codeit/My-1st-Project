@@ -1,0 +1,399 @@
+/* ============================================
+   GAMES ARCADE — STYLES
+   ============================================ */
+
+.games-body {
+    min-height: 100vh;
+}
+
+.games-main {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 120px 24px 60px;
+    position: relative;
+    z-index: 1;
+}
+
+.games-hero-title {
+    font-family: var(--font-heading);
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 700;
+    text-align: center;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.5rem;
+}
+
+.games-hero-sub {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    margin-bottom: 2.5rem;
+}
+
+/* ---------- Game Tabs ---------- */
+.game-tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+}
+
+.game-tab {
+    padding: 10px 22px;
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--glass-border);
+    background: transparent;
+    color: var(--text-muted);
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: var(--transition);
+    cursor: none;
+}
+
+.game-tab:hover,
+.game-tab.active {
+    background: var(--gradient-primary);
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 4px 20px rgba(0, 240, 255, 0.3);
+}
+
+/* ---------- Game Container ---------- */
+.game-container {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    animation: fadeInUp 0.4s ease;
+}
+
+.game-container.hidden {
+    display: none;
+}
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.game-header h2 {
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+.game-score {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    color: var(--accent-cyan);
+    font-weight: 600;
+}
+
+.game-controls {
+    text-align: center;
+    margin-top: 1.5rem;
+}
+
+.game-hint {
+    color: var(--text-dim);
+    font-size: 0.8rem;
+    margin-top: 0.8rem;
+}
+
+.game-status {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--accent-cyan);
+    margin-bottom: 1rem;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ---------- Snake Game ---------- */
+#snakeCanvas {
+    display: block;
+    margin: 0 auto;
+    border-radius: var(--radius-md);
+    border: 2px solid var(--glass-border);
+    background: #0d0d1a;
+    max-width: 100%;
+    image-rendering: pixelated;
+}
+
+.mobile-controls {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+    margin-top: 1rem;
+}
+
+.ctrl-row {
+    display: flex;
+    gap: 0.3rem;
+}
+
+.ctrl-btn {
+    width: 55px;
+    height: 55px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg);
+    color: var(--text-primary);
+    font-size: 1.2rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+    cursor: none;
+}
+
+.ctrl-btn:active {
+    background: var(--accent-cyan);
+    color: var(--bg-primary);
+}
+
+/* ---------- Tic Tac Toe ---------- */
+.ttt-board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    max-width: 320px;
+    margin: 0 auto;
+}
+
+.ttt-cell {
+    aspect-ratio: 1;
+    background: var(--bg-tertiary);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    font-weight: 700;
+    font-family: var(--font-heading);
+    transition: var(--transition);
+    cursor: none;
+    user-select: none;
+}
+
+.ttt-cell:hover {
+    background: rgba(0, 240, 255, 0.08);
+    border-color: rgba(0, 240, 255, 0.2);
+}
+
+.ttt-cell.x {
+    color: var(--accent-cyan);
+    text-shadow: 0 0 20px rgba(0, 240, 255, 0.5);
+}
+
+.ttt-cell.o {
+    color: var(--accent-purple);
+    text-shadow: 0 0 20px rgba(124, 58, 237, 0.5);
+}
+
+.ttt-cell.win {
+    background: rgba(52, 211, 153, 0.15);
+    border-color: var(--accent-green);
+    animation: cellWin 0.5s ease;
+}
+
+@keyframes cellWin {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+/* ---------- Memory Match ---------- */
+.memory-board {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.memory-card {
+    aspect-ratio: 1;
+    perspective: 600px;
+    cursor: none;
+}
+
+.memory-card-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transition: transform 0.5s;
+    transform-style: preserve-3d;
+}
+
+.memory-card.flipped .memory-card-inner {
+    transform: rotateY(180deg);
+}
+
+.memory-card-front,
+.memory-card-back {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+}
+
+.memory-card-front {
+    background: var(--bg-tertiary);
+    border: 1px solid var(--glass-border);
+    color: var(--accent-cyan);
+    font-size: 1.5rem;
+}
+
+.memory-card-front::after {
+    content: '?';
+    font-family: var(--font-heading);
+    font-weight: 700;
+}
+
+.memory-card-back {
+    background: var(--surface);
+    border: 1px solid var(--accent-cyan);
+    transform: rotateY(180deg);
+}
+
+.memory-card.matched .memory-card-back {
+    border-color: var(--accent-green);
+    background: rgba(52, 211, 153, 0.1);
+}
+
+/* ---------- Typing Speed Test ---------- */
+.typing-display {
+    background: var(--bg-tertiary);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    margin-bottom: 1rem;
+    min-height: 120px;
+    color: var(--text-dim);
+    font-family: 'Inter', monospace;
+    user-select: none;
+}
+
+.typing-display .correct {
+    color: var(--accent-green);
+}
+
+.typing-display .incorrect {
+    color: #ef4444;
+    text-decoration: underline;
+}
+
+.typing-display .current {
+    color: var(--text-primary);
+    border-bottom: 2px solid var(--accent-cyan);
+    padding-bottom: 1px;
+}
+
+.typing-input {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.03);
+    border: 2px solid var(--glass-border);
+    border-radius: var(--radius-md);
+    padding: 1rem;
+    color: var(--text-primary);
+    font-family: 'Inter', monospace;
+    font-size: 1rem;
+    resize: none;
+    outline: none;
+    transition: var(--transition);
+    min-height: 80px;
+}
+
+.typing-input:focus {
+    border-color: var(--accent-cyan);
+    box-shadow: 0 0 15px rgba(0, 240, 255, 0.15);
+}
+
+.typing-input:disabled {
+    opacity: 0.5;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+    .mobile-controls {
+        display: flex;
+    }
+
+    .ttt-cell {
+        font-size: 2rem;
+    }
+
+    .memory-board {
+        gap: 6px;
+    }
+
+    .memory-card-back {
+        font-size: 1.5rem;
+    }
+
+    #snakeCanvas {
+        width: 100%;
+        height: auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .games-main {
+        padding: 100px 16px 40px;
+    }
+
+    .game-container {
+        padding: 1.2rem;
+    }
+
+    .game-tabs {
+        gap: 0.3rem;
+    }
+
+    .game-tab {
+        padding: 8px 14px;
+        font-size: 0.8rem;
+    }
+}
